@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Head Start – Give every child a head start</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--top:#effaf0;--card:#f4f7f6;--ink:#0b0d0e;--mut:#5d676b;--acc:#008c04;--accfg:#fff;--gold:#b88a0b;--line:#e1e7e5;--soft:#e3f6e4;--bad:#d93a21;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--top:#06150a;--card:#121414;--ink:#fff;--mut:#8f979c;--acc:#00c805;--accfg:#000;--gold:#e0b84a;--line:#252a2c;--soft:#0c2a10;--bad:#ff8a77;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--top:#06150a;--card:#121414;--ink:#fff;--mut:#8f979c;--acc:#00c805;--accfg:#000;--gold:#e0b84a;--line:#252a2c;--soft:#0c2a10;--bad:#ff8a77;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--top),var(--bg) 520px) no-repeat var(--bg);color:var(--ink);font:400 16px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(2.1rem,5vw,3.4rem)}h2{font-size:clamp(1.5rem,3vw,2.1rem)}h3{font-size:1.15rem}
+p{margin:0 0 1em;max-width:62ch}
+a{color:var(--acc)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap}
+.logo{font:700 1.3rem Fraunces,Georgia,serif;color:var(--ink);text-decoration:none}
+.logo i{color:var(--acc);font-style:normal}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--mut);font-weight:500}
+nav a[aria-current="page"]{background:var(--soft);color:var(--acc)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section.view{display:none;padding:40px 0 64px}
+section.view.on{display:block}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.lead{font-size:1.15rem;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+label{display:block;font-weight:600;margin:14px 0 6px;font-size:.95rem}
+input,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=range]{padding:0;accent-color:var(--acc)}
+.btn{display:inline-block;background:var(--acc);color:var(--accfg);border:0;border-radius:10px;padding:13px 22px;font:600 1rem Figtree,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.big{font:700 clamp(2rem,5vw,2.8rem) Fraunces,Georgia,serif;color:var(--acc);line-height:1.1}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px}
+.stat{border-top:3px solid var(--line);padding-top:8px}.stat b{display:block;font-size:1.3rem}.stat span{color:var(--mut);font-size:.9rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:20px}
+.steps .card{border-top:4px solid var(--acc)}
+.band{background:var(--soft);border-radius:16px;padding:22px 24px;margin:36px 0;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.fine{font-size:.85rem;color:var(--mut);max-width:80ch}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.82rem;font-weight:600;background:var(--soft);color:var(--acc)}
+.tag.late{background:rgba(180,64,47,.14);color:var(--bad)}.tag.new{background:rgba(184,138,11,.16);color:var(--gold)}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.bar>div{height:100%;background:var(--acc);border-radius:99px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:.9rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:20px}
+svg text{fill:var(--mut);font:12px Figtree,sans-serif}
+.demo{background:rgba(184,138,11,.14);border:1px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:.9rem;margin-bottom:22px}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:22px 0 26px}
+.goal{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;color:var(--ink);font:inherit;transition:border-color .15s,box-shadow .15s}
+.goal b{display:block;font:700 1.1rem Fraunces,Georgia,serif;margin-bottom:4px}.goal span{color:var(--mut);font-size:.92rem}
+.goal:hover{border-color:var(--acc)}.goal[aria-checked="true"]{border-color:var(--acc);box-shadow:0 0 0 4px var(--soft);background:var(--soft)}
+#thanks{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 18px;border-radius:999px;font:600 .95rem Figtree,sans-serif;cursor:pointer}.tab[aria-selected="true"]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.tgrid{display:grid;grid-template-columns:minmax(280px,340px) 1fr;gap:20px;align-items:start}@media(max-width:860px){.tgrid{grid-template-columns:1fr}}
+h1,h2,h3,.logo,.big,.goal b{font-family:Inter,Figtree,system-ui,sans-serif;letter-spacing:-.025em;font-weight:800}
+.card{border:0;border-radius:20px}.btn{border-radius:999px;padding:14px 26px}nav a{font-weight:600}.stat{border-top:0;padding-top:0}
+.hero h1{font-size:clamp(2.6rem,6.5vw,4.4rem);line-height:1.02}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+nav a.navcta{background:var(--acc);color:var(--accfg)}nav a.navcta[aria-current="page"]{background:var(--acc);color:var(--accfg)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border-radius:20px;overflow:hidden;margin-top:44px}.strip div{background:var(--card);padding:22px;color:var(--mut)}.strip b{display:block;font:800 1.7rem Inter,Figtree,sans-serif;color:var(--acc);letter-spacing:-.02em}
+.authbox{max-width:440px;margin:20px auto}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:22px 0}.tl b{display:block;color:var(--acc);font:800 1.25rem Inter,Figtree,sans-serif;margin-bottom:6px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600}details p{margin:10px 0 0;color:var(--mut)}
+footer.wrap{padding-top:28px;padding-bottom:40px;border-top:1px solid var(--line)}.big{font-size:clamp(2.2rem,5vw,3rem)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#home">Head <i>Start</i></a>
+<nav aria-label="Main">
+<a href="#home" data-v="home">Home</a><a href="#how" data-v="how">How it works</a><a href="#tools" data-v="tools">Calculators</a><a href="#login" data-v="login">Log in</a><a href="#signup" class="navcta" data-v="signup">Sign up</a>
+</nav></div></header>
+<main class="wrap">
+
+<section class="view" id="v-home">
+<div class="hero">
+<div>
+<h1>Give every child a head start. It’s a no-brainer.</h1>
+<p class="lead">We put the big money in on day one, so it grows for 20 years. You pay a small fixed amount each month, and after 15 years the whole account is yours. Nothing to remember, nothing to time, nothing to skip.</p>
+<p><a class="btn" href="#signup">Get started</a> <a class="btn ghost" href="#how">How it works</a></p>
+<p class="fine">Use it for a wedding fund, a first home, retirement, or steady investing in one company. The goal is yours to name.</p>
+</div>
+<div class="card" aria-live="polite">
+<h2>See your numbers</h2>
+<label for="goal">Goal</label>
+<select id="goal"><option>Wedding fund</option><option>First home</option><option>Retirement</option><option>One company, long term</option></select>
+<label for="pmt">Monthly payment</label>
+<select id="pmt"><option>100</option><option selected>150</option><option>200</option><option>250</option></select>
+<label for="rate">Assumed yearly growth: <b id="rateOut">10%</b></label>
+<input id="rate" type="range" min="4" max="12" step="1" value="10">
+<div class="row" style="margin-top:22px">
+<div><div class="big" id="cFv">–</div><span>projected value at year 20</span></div>
+<div><div class="big" style="color:var(--ink)" id="cLump">–</div><span>we invest for you on day one</span></div>
+</div>
+<div class="row">
+<div class="stat"><b id="cPaid">–</b><span>total you pay over 15 years</span></div>
+<div class="stat"><b id="cYears">–</b><span>years you pay nothing at the end (5)</span></div>
+</div>
+<svg id="hChart" viewBox="0 0 640 260" width="100%" role="img" aria-label="Projected account value over 20 years" style="margin-top:14px"></svg>
+<p class="fine" style="margin-top:6px">Illustration only. Market returns are not guaranteed and can be negative. Your payments are fixed no matter how the market performs.</p>
+</div></div>
+
+<div class="strip"><div><b>20 years</b>of compounding from day one</div><div><b>15 years</b>of fixed monthly payments</div><div><b>5 years</b>with no payments at the end</div><div><b>1 month free</b>for every friend you refer</div></div>
+<h2 style="margin-top:56px">How it works, in short</h2>
+<div class="steps">
+<div class="card"><h3>1. You apply</h3><p>Pick a goal and a monthly payment. It takes a few minutes.</p></div>
+<div class="card"><h3>2. We fund it on day one</h3><p>A lump sum goes into the fund right away, so it grows for all 20 years, not just as you pay.</p></div>
+<div class="card"><h3>3. You pay monthly for 15 years</h3><p>Follow every balance and payment in your family portal.</p></div>
+<div class="card"><h3>4. It becomes yours</h3><p>After the last payment, ownership transfers to you in writing. Years 16 to 20 cost nothing.</p></div>
+</div>
+<p style="margin-top:22px"><a class="btn" href="#how">See the full breakdown</a></p>
+<div class="band"><div><h3 style="margin:0">Bring a friend, get a month free.</h3><span>When a friend you refer opens an account, your next monthly payment is on us.</span></div><a class="btn" href="#apply">Get started</a></div>
+<p class="fine">Head Start is a working name for this demo. Offering this product requires legal, tax and licensing review before launch. Nothing on this page is an offer or investment advice.</p>
+</section>
+
+<section class="view" id="v-apply">
+<h1>Open your account</h1><p class="lead">Choose what you are investing for. We will build the plan around it.</p>
+<div class="goals" role="radiogroup" aria-label="Investment goal">
+<button type="button" class="goal" role="radio" aria-checked="true" data-g="Child’s future"><b>A child’s future</b><span>Wedding, education, or a strong start in life.</span></button>
+<button type="button" class="goal" role="radio" aria-checked="false" data-g="Retirement"><b>Retirement</b><span>Steady long-term growth for later.</span></button>
+<button type="button" class="goal" role="radio" aria-checked="false" data-g="First home"><b>A home</b><span>Build the down payment over time.</span></button>
+<button type="button" class="goal" role="radio" aria-checked="false" data-g="Investment"><b>Investing</b><span>Build a position in one stock or fund.</span></button>
+</div>
+<div class="demo">Demo form. Nothing is sent or saved. A real version will connect to your database and email.</div>
+<div class="card" style="max-width:760px">
+<div id="formBox"><div>
+<label for="aName">Parent name</label><input id="aName" autocomplete="name">
+<label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email">
+<div id="childBox"><label for="aChild">Child’s first name</label><input id="aChild"></div><div id="stockBox" style="display:none"><label for="aStock">Stock or fund ticker (for example SPY)</label><input id="aStock" autocapitalize="characters"></div>
+<input type="hidden" id="aGoal" value="Child’s future">
+<label for="aPmt">Monthly payment</label><select id="aPmt"><option>$100</option><option selected>$150</option><option>$200</option><option>$250</option></select>
+<label for="aRef">Who referred you? (optional)</label><input id="aRef">
+<p style="margin-top:18px"><button class="btn" id="sendApp" type="button">Submit application</button></p>
+<p class="fine" id="err" role="alert"></p></div></div>
+<div id="thanks"><h2>Application received</h2><p id="thanksTxt"></p><p><a href="#portal" class="btn">See a sample family portal</a></p></div>
+</div>
+</section>
+
+<section class="view" id="v-portal">
+<h1>The Cohen family</h1><p class="fine"><a href="#admin">Business dashboard (demo)</a> · <a href="#home">Log out</a></p>
+<div class="demo">Sample data to show how the family portal will look.</div>
+<div class="grid2" id="kids"></div>
+<div class="card" style="margin-top:20px"><h3>Live market</h3><div class="row" id="mkt"><p class="fine">Not connected yet. Live prices appear here once the site is linked to your brokerage data.</p></div></div>
+<div class="card" style="margin-top:20px"><h3>Projected growth: Miriam’s wedding fund</h3>
+<div class="scroll"><svg id="chart" viewBox="0 0 640 260" width="100%" role="img" aria-label="Chart of projected account value over 20 years"></svg></div>
+<p class="fine">Gold dot marks today. Projection assumes 10% yearly growth and is not guaranteed.</p></div>
+</section>
+
+<section class="view" id="v-how">
+<h1>How Head Start works</h1>
+<p class="lead">A simple idea: the money goes in on day one, so it has the maximum time to grow. You pay it back in small, fixed monthly amounts.</p>
+<div class="tl">
+<div class="card"><b>Day one</b>We invest a lump sum in the fund. In the $150 plan, that is about $16,900 for a child who has just been born.</div>
+<div class="card"><b>Years 0 to 9.4</b>You pay $150 a month. About 9.4 years in, your payments have covered the amount we put in.</div>
+<div class="card"><b>Years 9.4 to 15</b>Payments continue to year 15. This is how Head Start earns its return, and it is the same fixed amount you agreed to.</div>
+<div class="card"><b>Year 15</b>Your last payment is made. Ownership of the whole account transfers to you in writing.</div>
+<div class="card"><b>Years 15 to 20</b>No more payments. The account keeps growing until the date you need it.</div>
+</div>
+<div class="card"><h3>What you pay and what you build</h3>
+<svg id="howChart" viewBox="0 0 640 260" width="100%" role="img" aria-label="Account value compared with total payments over 20 years"></svg>
+<p class="fine"><span style="color:var(--acc)">●</span> Account value at 10% growth (not guaranteed)   <span style="color:var(--mut)">●</span> Total you have paid · horizontal axis: Year</p></div>
+<h2 style="margin-top:40px">Why families choose it</h2>
+<div class="steps">
+<div class="card"><h3>Nothing to time</h3><p>The full amount starts working on day one, instead of dribbling in month by month.</p></div>
+<div class="card"><h3>Nothing to skip</h3><p>A fixed monthly payment keeps the plan on track, so there is no temptation to stop or cash out early.</p></div>
+<div class="card"><h3>Clear and transparent</h3><p>You see every balance and payment in your portal, and the terms are written out before you sign.</p></div>
+<div class="card"><h3>Any goal</h3><p>A child’s future, retirement, a home, or steady investing in one stock or fund.</p></div>
+</div>
+<h2 style="margin-top:40px">Common questions</h2>
+<div class="card">
+<details><summary>Are the returns guaranteed?</summary><p>No. The S&amp;P 500 has averaged roughly 10% a year over the long run, but some years are negative. Your monthly payment is fixed either way.</p></details>
+<details><summary>Who owns the account?</summary><p>The account is held in a trust while you pay. After your final payment, ownership transfers to you in writing.</p></details>
+<details><summary>What if I miss a payment?</summary><p>Your agreement will set out grace periods and exactly what happens if payments stop. Those terms are shown clearly before you sign.</p></details>
+<details><summary>Can I choose my own investment?</summary><p>Yes. Beyond the S&amp;P 500, you can choose a single stock or fund you want to build a position in over time.</p></details>
+<details><summary>How does the referral month work?</summary><p>When a friend you refer opens an account, your next monthly payment is free.</p></details>
+</div>
+<p style="margin-top:28px"><a class="btn" href="#signup">Get started</a> <a class="btn ghost" href="#tools">Try the calculators</a></p>
+</section>
+
+<section class="view" id="v-login"><div class="card authbox"><h1>Welcome back</h1><p class="fine">Log in to see your accounts and the live market.</p>
+<form id="loginForm" method="post" action="/login"><label for="lEmail">Email</label><input id="lEmail" name="email" type="email" autocomplete="email" required><label for="lPass">Password</label><input id="lPass" name="password" type="password" autocomplete="current-password" required><p style="margin-top:18px"><button class="btn" type="submit" style="width:100%">Log in</button></p><p class="fine" id="lErr" role="alert"></p></form>
+<p class="fine">New here? <a href="#signup">Create an account</a></p><p class="fine">Demo mode: any email and password will open the sample portal.</p></div></section>
+
+<section class="view" id="v-signup"><div class="card authbox"><h1>Create your account</h1><p class="fine">It takes a minute. Next, you choose what you are investing for.</p>
+<form id="signForm"><label for="sName">Full name</label><input id="sName" autocomplete="name" required><label for="sEmail">Email</label><input id="sEmail" type="email" autocomplete="email" required><label for="sPass">Password</label><input id="sPass" type="password" autocomplete="new-password" minlength="8" required><p style="margin-top:18px"><button class="btn" type="submit" style="width:100%">Sign up</button></p></form>
+<p class="fine">Already have an account? <a href="#login">Log in</a></p><p class="fine">Demo mode: nothing is saved or sent.</p></div></section>
+
+<section class="view" id="v-tools">
+<h1>Investment calculators</h1>
+<p class="lead">Test any plan with your own numbers. Every calculator is optional, and you can change any number.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="tgrid"><div class="card" id="tIn"></div><div class="card" id="tOut" aria-live="polite"></div></div>
+<p class="fine" style="margin-top:16px">Illustrations only, not advice. Assumed returns are not guaranteed, and the S&amp;P 500 has had losing years. Fees, taxes and inflation are not included.</p>
+</section>
+
+<section class="view" id="v-admin">
+<h1>Business dashboard</h1>
+<div class="demo">Sample data. In the real version this reads live accounts and payments.</div>
+<div class="row" id="kpis"></div>
+<div class="card" style="margin-top:22px"><h3>Accounts</h3><div class="scroll"><table><thead><tr><th>Family</th><th>Child</th><th>Monthly</th><th>Funded</th><th>Recovered</th><th>Status</th></tr></thead><tbody id="accts"></tbody></table></div></div>
+<div class="grid2">
+<div class="card"><h3>Applications waiting</h3><div id="queue"></div></div>
+<div class="card"><h3>Referrals</h3><div id="refs"></div></div>
+</div>
+</section>
+</main>
+<footer class="wrap fine"><b>Head Start</b> · Investing involves risk, including loss of principal. Past market returns do not guarantee future results. This site is a demonstration and not an offer to sell or a solicitation to buy any security or loan.</footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var usd=function(n){return "$"+Math.round(n).toLocaleString("en-US")};
+function calc(p,r){var m=r/12,fv=p*(Math.pow(1+m,240)-1)/m,lump=fv/Math.pow(1+r,20);return{fv:fv,lump:lump}}
+function upd(){
+var p=+$("pmt").value,r=+$("rate").value/100,c=calc(p,r);
+$("rateOut").textContent=Math.round(r*100)+"%";
+$("cFv").textContent=usd(c.fv);$("cLump").textContent=usd(c.lump);
+$("cPaid").textContent=usd(p*180);$("cYears").textContent="$0 / month";var ch=[],q;for(q=0;q<=20;q++)ch.push(c.lump*Math.pow(1+r,q));$("hChart").innerHTML=draw([{n:"Account",d:ch,c:"var(--acc)"}],0);
+}
+["pmt","rate","goal"].forEach(function(i){$(i).addEventListener("input",upd)});upd();
+
+var kids=[{n:"Miriam",goal:"Wedding fund",age:6,pmt:150},{n:"Yosef",goal:"First home",age:2,pmt:100}];
+$("kids").innerHTML=kids.map(function(k){
+var c=calc(k.pmt,.10),paidN=k.age*12,val=c.lump*Math.pow(1.1,k.age),pct=Math.round(paidN/180*100);
+return '<div class="card"><h3>'+k.n+' · '+k.goal+'</h3><div class="big">'+usd(val)+'</div><span>estimated value today</span>'
++'<div class="row"><div class="stat"><b>'+usd(c.lump)+'</b><span>funded on day one</span></div><div class="stat"><b>'+usd(k.pmt)+'</b><span>monthly payment</span></div></div>'
++'<p style="margin:18px 0 6px"><b>'+paidN+' of 180 payments made</b> ('+pct+'%)</p><div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><div style="width:'+pct+'%"></div></div>'
++'<p class="fine" style="margin-top:10px">Next payment: the 1st. Ownership transfers to you after payment 180.</p></div>'}).join("");
+
+(function(){var c=calc(150,.10),pts=[],i,x,y,max=c.fv*1.02,d="";
+for(i=0;i<=20;i++){x=50+i*29;y=220-(c.lump*Math.pow(1.1,i)/max)*200;pts.push([x,y]);d+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)}
+var s='<line x1="50" y1="220" x2="630" y2="220" stroke="var(--line)"/><path d="'+d+'" fill="none" stroke="var(--acc)" stroke-width="3"/>';
+[0,5,10,15,20].forEach(function(t){s+='<text x="'+(50+t*29)+'" y="242" text-anchor="middle">Yr '+t+'</text>'});
+s+='<text x="46" y="30" text-anchor="end">'+usd(c.fv)+'</text><circle cx="'+pts[6][0]+'" cy="'+pts[6][1]+'" r="7" fill="var(--gold)"/><text x="'+pts[6][0]+'" y="'+(pts[6][1]-14)+'" text-anchor="middle">Today</text>';
+$("chart").innerHTML=s})();
+
+var A=[["Cohen","Miriam",150,72,"Current"],["Cohen","Yosef",100,24,"Current"],["Weiss","Chana",150,110,"Current"],["Klein","Dovid",200,18,"Late"],["Fried","Sara",250,60,"Current"],["Roth","Leah",150,9,"Current"],["Stern","Moshe",100,40,"Late"]];
+var dep=0,col=0,late=0;
+$("accts").innerHTML=A.map(function(a){var l=calc(a[2],.10).lump,paid=a[2]*a[3],rec=Math.min(100,Math.round(paid/l*100));dep+=l;col+=paid;if(a[4]==="Late")late++;
+return "<tr><td>"+a[0]+"</td><td>"+a[1]+"</td><td>"+usd(a[2])+"</td><td>"+usd(l)+"</td><td>"+rec+"%</td><td><span class='tag"+(a[4]==="Late"?" late":"")+"'>"+a[4]+"</span></td></tr>"}).join("");
+$("kpis").innerHTML=[[A.length,"active accounts"],[usd(dep),"capital deployed"],[usd(col),"collected so far"],[late,"accounts behind"]].map(function(k){return '<div class="card stat"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join("");
+$("queue").innerHTML=[["Gold family","Retirement","$200"],["Berger family","Wedding fund","$150"],["Samet family","First home","$100"]].map(function(q){return '<p style="display:flex;justify-content:space-between;gap:10px;margin:0 0 10px"><span>'+q[0]+' · '+q[1]+' · '+q[2]+'</span><span class="tag new">New</span></p>'}).join("");
+$("refs").innerHTML=[["Cohen","Weiss","Free month earned"],["Weiss","Roth","Free month earned"],["Klein","Gold","Waiting for first payment"]].map(function(r){return '<p style="margin:0 0 10px">'+r[0]+' referred '+r[1]+' · <span class="tag">'+r[2]+'</span></p>'}).join("");
+
+$("sendApp").addEventListener("click",function(){
+var n=$("aName").value.trim(),e=$("aEmail").value.trim(),g=$("aGoal").value,c=(g==="Investment"?$("aStock").value:$("aChild").value).trim();
+if(!n||!/.+@.+\..+/.test(e)||!c){$("err").textContent="Please enter your name, a valid email, and the name or ticker.";return}
+$("formBox").style.display="none";$("thanks").style.display="block";
+$("thanksTxt").textContent="Thank you, "+n+". This is a demo, so nothing was sent. In the live version, we would email "+e+" to confirm your "+g.toLowerCase()+" plan ("+c+").";
+});
+
+document.querySelectorAll(".goal").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".goal").forEach(function(x){x.setAttribute("aria-checked",x===b?"true":"false")});var g=b.dataset.g,inv=g==="Investment";$("aGoal").value=g;$("childBox").style.display=inv?"none":"block";$("stockBox").style.display=inv?"block":"none"})});
+function mkt(){var el=$("mkt");fetch("/api/quotes?symbols=SPY,QQQ,AAPL").then(function(r){if(r.status===401){el.innerHTML='<p class="fine"><a href="/login">Log in</a> to see live prices.</p>';throw 0}if(!r.ok)throw 0;return r.json()}).then(function(d){el.textContent="";Object.keys(d).forEach(function(s){var q=d[s],b=document.createElement("div"),p=document.createElement("b"),c=document.createElement("span");b.className="stat";p.textContent=s+"  $"+q.price.toFixed(2);c.textContent=(q.change>=0?"▲ ":"▼ ")+Math.abs(q.change).toFixed(2)+"% today";c.style.color=q.change>=0?"var(--acc)":"var(--bad)";b.appendChild(p);b.appendChild(c);el.appendChild(b)})}).catch(function(){})}
+mkt();setInterval(mkt,15000);
+function fv(l,p,r,y){var m=r/12;return l*Math.pow(1+r,y)+(m?p*(Math.pow(1+m,12*y)-1)/m:p*12*y)}
+function impl(p,n,c){var lo=-.5,hi=.6,i,mid;if(fv(0,p,lo,n)>c||fv(0,p,hi,n)<c)return null;for(i=0;i<60;i++){mid=(lo+hi)/2;if(fv(0,p,mid,n)<c)lo=mid;else hi=mid}return(lo+hi)/2}
+function money(z){return z>=1e6?"$"+(z/1e6).toFixed(1)+"M":z>=1e3?"$"+Math.round(z/1e3)+"K":"$"+Math.round(z)}
+var tools=[{nm:"Growth",f:[["s","Starting amount ($)",10000],["m","Monthly contribution ($)",500],["y","Years",20],["r","Yearly return (%)",10]],run:function(v){var r=v.r/100,y=Math.max(1,Math.min(60,Math.round(v.y))),a=[],b=[],i;for(i=0;i<=y;i++){a.push(fv(v.s,v.m,r,i));b.push(v.s+v.m*12*i)}return{st:[["Ending value",usd(a[y])],["You put in",usd(b[y])],["Growth earned",usd(a[y]-b[y])]],ser:[{n:"Your balance",d:a,c:"var(--acc)"},{n:"Money you put in",d:b,c:"var(--mut)"}],x0:0,xl:"Year",note:"The S&P 500 has averaged roughly 10% a year over the long run, with big drops in some years. Try 6% or 8% to see a cautious case."}}},
+{nm:"Insurance vs S&P",f:[["p","Monthly premium ($)",400],["y","Years you pay",20],["c","Policy cash value at that year ($, from your policy illustration)",75000],["t","Cost of term insurance for the same coverage, per month ($, optional)",0],["r","S&P yearly return (%)",10]],run:function(v){var r=v.r/100,N=Math.max(1,Math.min(60,Math.round(v.y))),inv=Math.max(0,v.p-v.t),ir=impl(v.p,N,v.c),a=[],b=[],i,df;for(i=0;i<=N;i++){a.push(fv(0,inv,r,i));b.push(ir===null?0:fv(0,v.p,ir,i))}df=a[N]-v.c;return{st:[["S&P if you invest instead",usd(a[N])],["Policy cash value",usd(v.c)],["Premiums you pay",usd(v.p*12*N)],["Policy’s real yearly return",ir===null?"n/a":(ir*100).toFixed(1)+"%"],["S&P minus policy",(df<0?"-":"")+usd(Math.abs(df))]],ser:[{n:"S&P",d:a,c:"var(--acc)"},{n:"Policy cash value",d:b,c:"var(--gold)"}],x0:0,xl:"Year",note:"Example numbers are shown: replace them with the figures from your own policy. A policy also pays a death benefit and may carry guarantees, which this does not price. If you need coverage, enter the monthly cost of a term policy to compare buying term and investing the difference."}}},
+{nm:"Child’s start",f:[["a","Child’s age now",4],["t","Age the money is needed",20],["g","Amount needed ($)",115000],["r","Yearly return (%)",10]],run:function(v){var r=v.r/100,n=Math.round(v.t-v.a),L,m,P,L0,d=[],i;if(n<=0)return{st:[["Check your ages","Goal age must be above the child’s age"]],ser:[],note:""};L=v.g/Math.pow(1+r,n);m=r/12;P=m?v.g*m/(Math.pow(1+m,12*n)-1):v.g/(12*n);L0=v.g/Math.pow(1+r,v.t);for(i=0;i<=n;i++)d.push(L*Math.pow(1+r,i));return{st:[["Lump sum needed today",usd(L)],["Or per month instead",usd(P)],["If started at birth",usd(L0)],["Extra cost of waiting",usd(L-L0)]],ser:[{n:"Account value",d:d,c:"var(--acc)"}],x0:Math.round(v.a),xl:"Age",note:"Starting later means a bigger lump sum, because there is less time to grow. At age 0 it matches the Head Start plan."}}}];
+var cur=0;
+function draw(ser,x0){var W=640,H=260,L=48,n=0,mx=0,s="",i,k,yy;ser.forEach(function(a){n=Math.max(n,a.d.length-1);a.d.forEach(function(z){if(z>mx)mx=z})});if(!mx)mx=1;var X=function(i){return L+i*(W-L-12)/Math.max(n,1)},Y=function(z){return H-30-z/mx*(H-50)};for(k=0;k<=3;k++){yy=Y(mx*k/3);s+='<line x1="'+L+'" x2="'+(W-12)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(yy+4)+'" text-anchor="end">'+money(mx*k/3)+'</text>'}ser.forEach(function(a,j){var d="";a.d.forEach(function(z,i){d+=(i?"L":"M")+X(i).toFixed(1)+" "+Y(z).toFixed(1)});if(j===0)s+='<path d="'+d+"L"+X(a.d.length-1).toFixed(1)+" "+Y(0)+"L"+X(0)+" "+Y(0)+'Z" fill="'+a.c+'" opacity=".14"/>';s+='<path d="'+d+'" fill="none" stroke="'+a.c+'" stroke-width="3" stroke-linejoin="round"/>'});for(i=0;i<=n;i+=Math.max(1,Math.ceil(n/6)))s+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle">'+(x0+i)+'</text>';return s}
+function render(){var t=tools[cur],v={},o,h;t.f.forEach(function(f){v[f[0]]=Math.max(0,Number($("f_"+f[0]).value)||0)});o=t.run(v);h='<div class="row">'+o.st.map(function(s,i){return '<div class="stat"><b'+(i===0?' class="big"':'')+'>'+s[1]+'</b><span>'+s[0]+'</span></div>'}).join("")+'</div>';if(o.ser.length){h+='<svg viewBox="0 0 640 260" width="100%" role="img" aria-label="Chart of projected values" style="margin-top:18px">'+draw(o.ser,o.x0)+'</svg><p class="fine">'+o.ser.map(function(a){return '<span style="color:'+a.c+'">●</span> '+a.n}).join("  ")+' · horizontal axis: '+o.xl+'</p>'}$("tOut").innerHTML=h+'<p class="fine">'+o.note+'</p>'}
+function pick(k){cur=k;var t=tools[k];$("tIn").innerHTML=t.f.map(function(f){return '<label for="f_'+f[0]+'">'+f[1]+'</label><input id="f_'+f[0]+'" type="number" inputmode="decimal" min="0" value="'+f[2]+'">'}).join("");t.f.forEach(function(f){$("f_"+f[0]).addEventListener("input",render)});document.querySelectorAll(".tab").forEach(function(b,i){b.setAttribute("aria-selected",i===k?"true":"false")});render()}
+$("tabs").innerHTML=tools.map(function(t,i){return '<button class="tab" type="button" role="tab" data-i="'+i+'">'+t.nm+'</button>'}).join("");
+document.querySelectorAll(".tab").forEach(function(b){b.addEventListener("click",function(){pick(+b.dataset.i)})});pick(0);
+(function(){var c=calc(150,.10),a=[],b=[],i;for(i=0;i<=20;i++){a.push(c.lump*Math.pow(1.1,i));b.push(Math.min(i,15)*1800)}$("howChart").innerHTML=draw([{n:"Account",d:a,c:"var(--acc)"},{n:"Paid",d:b,c:"var(--mut)"}],0)})();
+$("loginForm").addEventListener("submit",function(e){e.preventDefault();var go=function(){location.hash="#portal"};fetch("/login",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({email:$("lEmail").value,password:$("lPass").value})}).then(function(r){if(r.status===401)$("lErr").textContent="Wrong email or password.";else go()}).catch(go)});
+$("signForm").addEventListener("submit",function(e){e.preventDefault();location.hash="#apply"});
+function route(){var h=(location.hash||"#home").slice(1);if(["home","how","login","signup","apply","tools","portal","admin"].indexOf(h)<0)h="home";
+["home","how","login","signup","apply","tools","portal","admin"].forEach(function(v){$("v-"+v).classList.toggle("on",v===h)});
+document.querySelectorAll("nav a").forEach(function(a){if(a.dataset.v===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
